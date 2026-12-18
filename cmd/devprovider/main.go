@@ -16,7 +16,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/signature"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/signature"
 )
 
 func main() {
