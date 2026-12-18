@@ -1,7 +1,7 @@
 # Render Blueprint: free web service built from the Dockerfile.
 services:
   - type: web
-    name: go-payments-service
+    name: txn-guard
     runtime: docker
     plan: free
     healthCheckPath: /healthz

@@ -1,14 +1,14 @@
-# go-payments-service
+# txn-guard
 
-[![CI](https://github.com/rohitgmehta029-cyber/go-payments-service/actions/workflows/ci.yml/badge.svg)](https://github.com/rohitgmehta029-cyber/go-payments-service/actions/workflows/ci.yml)
+[![CI](https://github.com/rohitgmehta029-cyber/txn-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/rohitgmehta029-cyber/txn-guard/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/Go-1.23-00ADD8?logo=go&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-success)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/live%20demo-Render-46E3B7?logo=render&logoColor=white)](https://go-payments-service.onrender.com)
+[![Live demo](https://img.shields.io/badge/live%20demo-Render-46E3B7?logo=render&logoColor=white)](https://txn-guard.onrender.com)
 
 **A small, production-minded payments service in Go.** It handles the parts that usually break in real payment systems: duplicate requests, duplicate or out-of-order webhooks, and events lost when a partner is down.
 
-**Live demo:** [go-payments-service.onrender.com](https://go-payments-service.onrender.com) (free instance: the first request after a quiet spell can take about 50 seconds)
+**Live demo:** [txn-guard.onrender.com](https://txn-guard.onrender.com) (free instance: the first request after a quiet spell can take about 50 seconds)
 
 ![Demo: idempotent create, replay, signed webhook delivered twice, final state](docs/demo.gif)
 

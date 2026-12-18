@@ -14,4 +14,4 @@ build:
 	CGO_ENABLED=0 go build -trimpath -o bin/server ./cmd/server
 
 docker:
-	docker build -t go-payments-service .
+	docker build -t txn-guard .
