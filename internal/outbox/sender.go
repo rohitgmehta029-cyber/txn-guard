@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/signature"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/signature"
 )
 
 // HTTPSender POSTs signed events to a merchant endpoint. The event ID is sent
