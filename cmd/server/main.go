@@ -11,10 +11,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/httpapi"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/idempotency"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/outbox"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/store"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/httpapi"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/idempotency"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/outbox"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/store"
 )
 
 func main() {
