@@ -1,8 +1,27 @@
 # go-payments-service
 
 [![CI](https://github.com/rohitgmehta029-cyber/go-payments-service/actions/workflows/ci.yml/badge.svg)](https://github.com/rohitgmehta029-cyber/go-payments-service/actions/workflows/ci.yml)
+![Go](https://img.shields.io/badge/Go-1.23-00ADD8?logo=go&logoColor=white)
+![Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-success)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/live%20demo-Render-46E3B7?logo=render&logoColor=white)](https://go-payments-service.onrender.com)
 
-A small payments service in Go that focuses on the parts that usually go wrong in production: **duplicate requests, duplicate or out-of-order webhooks, and lost events**. Standard library only: about 1,000 lines of code plus tests, readable in ten minutes.
+**A small, production-minded payments service in Go.** It handles the parts that usually break in real payment systems: duplicate requests, duplicate or out-of-order webhooks, and events lost when a partner is down.
+
+**Live demo:** [go-payments-service.onrender.com](https://go-payments-service.onrender.com) (free instance: the first request after a quiet spell can take about 50 seconds)
+
+![Demo: idempotent create, replay, signed webhook delivered twice, final state](docs/demo.gif)
+
+<sub>Real output from a local run. [MP4 version](docs/demo.mp4).</sub>
+
+## Features
+
+- **Idempotency keys** on every write: retries replay the stored response, a reused key with a different body is rejected with `422`.
+- **Signed webhooks**: HMAC-SHA256 with a timestamp, constant-time compare, replay window and secret rotation.
+- **Exactly-once effects**: each provider event ID is recorded in the same transaction as the state change, so duplicates are acknowledged and ignored.
+- **Explicit state machine**: out-of-order events get a `409` and are retried by the provider; a finished payment never moves backwards.
+- **Transactional outbox**: merchant notifications survive crashes and downtime, with exponential backoff, jitter and a dead-letter state.
+- **Standard library only**: about 1,000 lines plus tests, readable in ten minutes. CI runs lint, race-detector tests and a Docker build.
 
 ## The problem
 
@@ -18,31 +37,36 @@ This service shows one clean way to handle each of them.
 | Events arrive out of order | Explicit state machine; illegal transitions return `409` so the provider retries later, and a finished payment can never move backwards | `internal/payment` |
 | Merchant endpoint is down | Transactional outbox + worker with exponential backoff, jitter and a dead-letter state | `internal/outbox`, `internal/store` |
 
-## Design
+## Architecture
 
-```
- client ──POST /v1/payment_intents──▶ ┌──────────────┐
-        (Idempotency-Key)             │   HTTP API   │
-                                      │              │   one transaction:
- provider ──POST /webhooks/provider─▶ │  verify sig  │──▶ intent + event-seen + outbox row
-           (X-Signature)              └──────────────┘
-                                                              │
-                                      ┌──────────────┐        ▼
- merchant ◀──signed POST, retries──── │ outbox worker│◀── claim due rows (lease)
-                                      └──────────────┘
+```mermaid
+flowchart LR
+    C[Client] -- "POST /v1/payment_intents<br/>Idempotency-Key" --> API
+    P[Payment provider] -- "POST /webhooks/provider<br/>X-Signature (HMAC)" --> API
+    subgraph Service
+      API[HTTP API<br/>idempotency + signature check] -- "one transaction:<br/>intent + event seen + outbox row" --> DB[(Store)]
+      W[Outbox worker<br/>backoff + jitter + dead letter] -- claim due rows --> DB
+    end
+    W -- "signed POST, retried" --> M[Merchant webhook]
 ```
 
-**Payment intent lifecycle**
+### Payment intent lifecycle
 
-```
-requires_confirmation ──confirm──▶ processing ──charge.succeeded──▶ succeeded
-          │                             └──────charge.failed──────▶ failed
-          └──cancel──▶ canceled
+```mermaid
+stateDiagram-v2
+    [*] --> requires_confirmation
+    requires_confirmation --> processing: confirm
+    requires_confirmation --> canceled: cancel
+    processing --> succeeded: charge.succeeded
+    processing --> failed: charge.failed
+    succeeded --> [*]
+    failed --> [*]
+    canceled --> [*]
 ```
 
 Amounts are `int64` minor units (paise, cents), never floats.
 
-## Run it
+## Quick start
 
 ```bash
 make run                 # API on :8080, events are logged to stdout
@@ -69,7 +93,9 @@ go run ./cmd/devprovider -intent <id> -outcome succeeded -event-id evt_demo_1
 curl -s localhost:8080/v1/payment_intents/<id>
 ```
 
-Configuration (environment variables):
+## Configuration
+
+All settings are environment variables:
 
 | Variable | Default | Purpose |
 |---|---|---|
