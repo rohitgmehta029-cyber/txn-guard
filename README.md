@@ -50,6 +50,8 @@ make test                # unit + end-to-end HTTP tests with the race detector
 make docker              # distroless image
 ```
 
+It also deploys as-is to Render's free plan (`render.yaml`, Dockerfile build, listens on `$PORT`). The demo instance keeps data in memory, so it resets when the free instance sleeps.
+
 Try the full flow:
 
 ```bash

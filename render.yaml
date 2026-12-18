@@ -1,0 +1,10 @@
+# Render Blueprint: free web service built from the Dockerfile.
+services:
+  - type: web
+    name: go-payments-service
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: PROVIDER_WEBHOOK_SECRET
+        generateValue: true
