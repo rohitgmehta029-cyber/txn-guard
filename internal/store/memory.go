@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/outbox"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/payment"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/outbox"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/payment"
 )
 
 type Memory struct {

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/outbox"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/payment"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/outbox"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/payment"
 )
 
 func TestTxRollsBackOnError(t *testing.T) {
