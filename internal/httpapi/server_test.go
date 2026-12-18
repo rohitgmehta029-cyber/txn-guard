@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/idempotency"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/payment"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/signature"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/store"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/idempotency"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/payment"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/signature"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/store"
 )
 
 var secret = []byte("whsec_test")
@@ -187,7 +187,7 @@ func TestCancelAfterConfirmIsRejected(t *testing.T) {
 
 func TestIndexAndUnknownPath(t *testing.T) {
 	hs := newHarness(t)
-	if rr, body := hs.do(http.MethodGet, "/", "", "", nil); rr.Code != http.StatusOK || body["service"] != "go-payments-service" {
+	if rr, body := hs.do(http.MethodGet, "/", "", "", nil); rr.Code != http.StatusOK || body["service"] != "txn-guard" {
 		t.Fatalf("index: %d %v", rr.Code, body)
 	}
 	if rr, _ := hs.do(http.MethodGet, "/nope", "", "", nil); rr.Code != http.StatusNotFound {

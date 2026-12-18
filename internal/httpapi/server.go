@@ -11,11 +11,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/idempotency"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/outbox"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/payment"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/signature"
-	"github.com/rohitgmehta029-cyber/go-payments-service/internal/store"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/idempotency"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/outbox"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/payment"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/signature"
+	"github.com/rohitgmehta029-cyber/txn-guard/internal/store"
 )
 
 var errNotFound = errors.New("payment intent not found")
@@ -59,8 +59,8 @@ func (s *Server) Handler() http.Handler {
 // index describes the API so a visitor to the root URL sees what to try.
 func (s *Server) index(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{
-		"service": "go-payments-service",
-		"source":  "https://github.com/rohitgmehta029-cyber/go-payments-service",
+		"service": "txn-guard",
+		"source":  "https://github.com/rohitgmehta029-cyber/txn-guard",
 		"endpoints": []string{
 			"POST /v1/payment_intents (Idempotency-Key header required)",
 			"GET  /v1/payment_intents/{id}",
